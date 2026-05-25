@@ -232,8 +232,9 @@ function initCounters() {
 
     function getCardWidth() {
         const card = cards[0];
-        const style = window.getComputedStyle(card);
-        return card.offsetWidth + parseFloat(style.marginRight || 0);
+        const rect = card.getBoundingClientRect();
+        // gap = 24px (1.5rem)
+        return Math.round(rect.width) + 24;
     }
 
     function goTo(idx) {
